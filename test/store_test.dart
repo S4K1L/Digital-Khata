@@ -1,7 +1,7 @@
 import 'dart:io';
 
-import 'package:digital_khata/model.dart';
-import 'package:digital_khata/store.dart';
+import 'package:digital_khata/data/models/models.dart';
+import 'package:digital_khata/data/services/local_store.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 Doc pay(String id, int amount, {String customer = 'c', String date = '2026-12-29', bool gone = false}) => Doc(

@@ -1,9 +1,12 @@
-import 'package:digital_khata/app_state.dart';
-import 'package:digital_khata/cloud.dart';
-import 'package:digital_khata/model.dart';
-import 'package:digital_khata/pin.dart';
-import 'package:digital_khata/store.dart';
+import 'package:digital_khata/data/models/models.dart';
+import 'package:digital_khata/data/repositories/pin_repository.dart';
+import 'package:digital_khata/data/repositories/sync_repository.dart';
+import 'package:digital_khata/data/services/cloud_service.dart';
+import 'package:digital_khata/data/services/local_store.dart';
+import 'package:digital_khata/data/services/vault_service.dart';
 import 'package:flutter_test/flutter_test.dart';
+
+import 'test_shop.dart';
 
 class FakeRemote implements Remote {
   final accounts = <String, Map<String, Doc>>{};
@@ -51,11 +54,11 @@ class FakeRemote implements Remote {
 
 void main() {
   var clock = DateTime(2026, 12, 29, 10);
-  late AppState app;
+  late TestShop app;
   late FakeRemote cloud;
   setUp(() {
     clock = DateTime(2026, 12, 29, 10);
-    app = AppState(Store.memory(), remote: cloud = FakeRemote(), now: () => clock)..begin('Mannan Store');
+    app = TestShop(Store.memory(), remote: cloud = FakeRemote(), now: () => clock)..begin('Mannan Store');
   });
   tearDown(() => app.dispose());
 
@@ -125,26 +128,26 @@ void main() {
     cloud.online = false;
     final id = app.addCustomer(name: 'A', opening: 100);
     app.addEntry(app.newMoney(id, 40, Method.cash));
-    expect(await app.copier.copy(), isFalse);
+    expect(await app.sync.copy(), isFalse);
     expect(app.store.waiting, greaterThan(0));
     app.undo();
     cloud.online = true;
-    expect(await app.copier.copy(), isTrue);
+    expect(await app.sync.copy(), isTrue);
     expect(app.store.waiting, 0);
-    expect(app.copier.safety, Safety.untied);
+    expect(app.sync.safety, Safety.untied);
     expect(cloud.accounts['nameless']!.values.where((d) => d.json['gone'] == true).length, 1);
-    expect(await app.copier.tie(), isTrue);
-    expect(app.copier.safety, Safety.safe);
+    expect(await app.sync.tie(), isTrue);
+    expect(app.sync.safety, Safety.safe);
   });
 
   test('a new phone gets the khata back, with the same due', () async {
     final id = app.addCustomer(name: 'A', opening: 12300);
-    await app.copier.copy();
+    await app.sync.copy();
     cloud.accounts['google'] = cloud.accounts['nameless']!;
     cloud.googleHasKhata = true;
-    final other = AppState(Store.memory(), remote: cloud);
+    final other = TestShop(Store.memory(), remote: cloud);
     addTearDown(other.dispose);
-    expect(await other.copier.tie(), isFalse);
+    expect(await other.sync.tie(), isFalse);
     expect(await other.bringBack(), isTrue);
     expect(other.due(id), 12300);
     expect(other.shop.name, 'Mannan Store');
@@ -153,36 +156,36 @@ void main() {
 
   test('losing the internet halfway never mixes two khatas', () async {
     final old = app.addCustomer(name: 'Old', opening: 900);
-    await app.copier.copy();
+    await app.sync.copy();
     cloud.accounts['google'] = Map.of(cloud.accounts['nameless']!);
     cloud.accounts.remove('nameless');
-    final other = AppState(Store.memory(), remote: cloud..uid = null)..addCustomer(name: 'New', opening: 5);
+    final other = TestShop(Store.memory(), remote: cloud..uid = null)..addCustomer(name: 'New', opening: 5);
     addTearDown(other.dispose);
-    await other.copier.copy();
+    await other.sync.copy();
     final before = cloud.accounts['google']!.length;
     cloud.online = false;
     await expectLater(other.bringBack(), throwsException);
     expect(other.customers.single.name, 'New');
     cloud.online = true;
-    expect(await other.copier.copy(), isFalse);
+    expect(await other.sync.copy(), isFalse);
     expect(cloud.accounts['google']!.length, before);
-    expect(other.copier.safety, Safety.untied);
+    expect(other.sync.safety, Safety.untied);
     expect(await other.bringBack(), isTrue);
     expect(other.customers.single.id, old);
-    expect(await other.copier.copy(), isTrue);
-    expect(other.copier.safety, Safety.safe);
+    expect(await other.sync.copy(), isTrue);
+    expect(other.sync.safety, Safety.safe);
   });
 
   test('an empty Google account does not wipe this phone', () async {
     final id = app.addCustomer(name: 'A', opening: 500);
     expect(await app.bringBack(), isFalse);
     expect(app.due(id), 500);
-    await app.copier.copy();
+    await app.sync.copy();
     expect(cloud.accounts['google'], isNotEmpty);
   });
 
   test('five wrong PINs mean a minute of waiting', () async {
-    final p = Pin(MemoryVault(), now: () => clock);
+    final p = PinRepository(MemoryVault(), now: () => clock);
     await p.set('1234');
     expect(await p.check('1234'), isTrue);
     for (var i = 0; i < 5; i++) {

@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Digital Khata design</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@400;500;600;700;800&family=Baloo+Da+2:wght@600;700;800&family=Galada&family=Kalam:wght@700&display=swap">
+<link rel="stylesheet" href="app.css">
+<style>
+*{box-sizing:border-box}
+html{scroll-padding-top:20px}
+body{margin:0;color-scheme:light;background:#fff;color:#14231d;font:400 17px/1.55 "Anek Bangla","Noto Sans Bengali",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(40px,6vw,76px) max(16px,calc((100vw - 1200px)/2),4vw)}
+.g{background:#0f4a3c;color:#fff}.m{background:#f4bb3a}
+h1,h2.t{font-family:"Baloo Da 2","Anek Bangla",sans-serif;line-height:1.08;margin:0 0 14px;text-wrap:balance}
+h1{font-size:clamp(38px,5.4vw,60px);font-weight:800}h2.t{font-size:clamp(29px,3.4vw,40px);font-weight:700}
+.band.doc>p,.lead{max-width:66ch;margin:0 0 20px}
+.doc h3{font-size:21px;line-height:1.25;margin:0 0 6px;font-weight:700}.doc p{margin:0 0 10px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:clamp(24px,5vw,80px);align-items:center;padding-block:36px}
+.hero .lead{font-size:19px}
+.try{display:grid;gap:10px;margin:22px 0;padding:0;list-style:none;max-width:480px}
+.btn{font-family:inherit;font-weight:700;font-size:18px;line-height:1.25;min-height:52px;width:100%;text-align:left;padding:8px 18px;border:0;border-radius:12px;background:#1d6350;color:#fff;cursor:pointer}
+.btn:hover{background:#287a63}.btn:focus-visible,.lg button:focus-visible,a:focus-visible{outline:3px solid #f4bb3a;outline-offset:3px}
+.lg{display:inline-flex;gap:4px;background:#0a372c;border-radius:12px;padding:4px}.lg button{font-family:inherit;font-weight:700;font-size:17px;line-height:1;min-height:46px;padding:0 18px;border:0;border-radius:9px;background:none;color:#fff;cursor:pointer}.lg [aria-pressed=true]{background:#f4bb3a;color:#14231d}
+.links{display:flex;gap:22px;overflow-x:auto;padding:14px max(16px,calc((100vw - 1200px)/2),4vw);background:#0a372c}.links a{color:#fff;flex:none;padding:6px 0;font-weight:600}
+.small{font-size:15px}
+.shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:52px 34px;margin-top:34px}
+.shots .phone{zoom:.76;pointer-events:none;box-shadow:inset 0 0 0 2px #4a413b,0 18px 34px -14px #0008}
+.shots h3{margin:16px 0 4px}.shots p{margin:0 0 6px;font-size:16px;line-height:1.45;max-width:44ch}
+.wrap{overflow-x:auto}
+table.x{border-collapse:collapse;width:100%;margin:10px 0 6px}.x th{text-align:left;font-weight:700;border-bottom:2px solid #14231d;padding:8px 18px 8px 0}.x td{vertical-align:top;border-bottom:1px solid #c5d0ca;padding:11px 18px 11px 0;min-width:120px}.x td:first-child{font-weight:600}.x .n{text-align:right;white-space:nowrap}
+.g .x td{border-color:#3c7364}.g .x th{border-color:#fff}
+.two-c{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:30px 56px}
+.doc ul,.doc ol{margin:0 0 12px;padding-left:22px}.doc li{margin-bottom:6px}
+.sws{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin:12px 0 24px}.sws div{padding:16px 14px;min-height:112px;display:flex;flex-direction:column;justify-content:flex-end;line-height:1.3;font-size:15px}.sws b{font-size:17px}
+.sub{margin-top:44px}.sub>h3{font-size:25px;margin-bottom:10px}
+pre{background:#14231d;color:#fff;padding:16px;border-radius:10px;overflow-x:auto;font:14px/1.5 ui-monospace,Menlo,Consolas,monospace;margin:4px 0 12px}
+.m a{color:#0b3f63}
+code{font-size:15px;overflow-wrap:anywhere}
+.steps{counter-reset:s;list-style:none;padding:0!important}.steps li{counter-increment:s;padding-left:40px;position:relative;margin-bottom:12px}.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;background:#0f4a3c;color:#fff;font-weight:700;text-align:center;line-height:29px}
+a{color:#0b5a8a}.g a{color:#ffe09a}
+@media(max-width:800px){.hero{grid-template-columns:minmax(0,1fr);justify-items:start}.hero .phone{justify-self:center}}
+@media(max-width:600px){.stackt thead{display:none}.stackt tr{display:block;padding:12px 0;border-bottom:1px solid #a9b8b0}.stackt td{display:block;border:0;padding:2px 0}}
+@media(max-width:412px){.hero .phone{zoom:.86}}
+@media(max-width:350px){.hero .phone{zoom:.74}}
+.two-c>div{max-width:66ch}
+</style>
+</head>
+<body>
+
+<header class="band g hero">
+  <div>
+    <h1>Digital Khata</h1>
+    <p class="lead">A baki khata for local grocery shops that looks and works like the paper one. Every page answers one question: who owes me how much?</p>
+    <p class="lead">This phone works. Touch it, drag a page, write an entry, or start here:</p>
+    <ul class="try">
+      <li><button class="btn" data-try="open">Take Rahim’s book off the shelf</button></li>
+      <li><button class="btn" data-try="turn">Turn back one page</button></li>
+      <li><button class="btn" data-try="sale">Rahim takes goods and pays a part</button></li>
+      <li><button class="btn" data-try="pay">Rahim gives money</button></li>
+      <li><button class="btn" data-try="edit">Correct a wrong entry</button></li>
+      <li><button class="btn" data-try="add">Add a new product</button></li>
+      <li><button class="btn" data-try="reset">Start again from the closed book</button></li>
+    </ul>
+    <div class="lg" role="group" aria-label="Language of the screens"><button data-lang="bn" aria-pressed="true">বাংলা</button><button data-lang="en" aria-pressed="false">English</button></div>
+    <p class="small" style="margin-top:14px">The people, prices and phone numbers are samples. Mic, SMS, WhatsApp, print and Google sign-in are shown but not connected.</p>
+  </div>
+  <div class="phone" id="phone"><div class="scrw" id="app"></div></div>
+</header>
+<nav class="links" aria-label="Sections"><a href="#product">Product</a><a href="#why">Research</a><a href="#reference">Your example</a><a href="#screens">Screens</a><a href="#rules">Money rules</a><a href="#look">Look</a><a href="#motion">3D notebook</a><a href="#build">Build</a><a href="#release">Release</a><a href="#test">Testing</a></nav>
+
+<section class="band doc" id="product">
+  <h2 class="t">Two buttons do almost everything</h2>
+  <p>Inside a customer’s khata there are only two actions. The words are what a shopkeeper would say about the person standing in front of them, so nobody has to learn “debit” and “credit”.</p>
+  <div class="two-c">
+    <div><h3>মাল নিল (Took goods)</h3><ol class="steps"><li>Press the pictures of the goods, or type name, quantity and price. The price alone is enough.</li><li>Choose: not paid now, paid some, or paid all. This one question covers both paid and unpaid sales.</li><li>Press “Write it”. The book turns to the new page.</li></ol></div>
+    <div><h3>টাকা দিল (Gave money)</h3><ol class="steps"><li>Type the amount, or press “Full due”.</li><li>Cash is already chosen. Change it for bKash, Nagad or bank.</li><li>Press “Write it”. The remaining due is shown before and after.</li></ol></div>
+    <div><h3>Who it is for</h3><p>The owner of a neighbourhood grocery (মুদি দোকান), often alone at the counter, serving someone while writing. They may read slowly, but know numbers, faces, colours and their own paper khata very well. They have a low-cost Android phone and unreliable internet.</p></div>
+    <div><h3>What it is not</h3><p>It is not a point-of-sale, stock or accounting app. There are no invoices, tax, barcodes, suppliers or staff accounts in the first release. Each of those adds menus, and menus are what this user struggles with.</p></div>
+  </div>
+</section>
+
+<section class="band g doc" id="why">
+  <h2 class="t">Turning a page is easier than scrolling</h2>
+  <p>The 3D notebook is more than decoration. A 2011 study of 90 low-literacy phone users in four countries found text-only interfaces unusable for people meeting them for the first time, and advised avoiding scrolling menus, deep menus and typing words. A page that turns fits that advice, because it always shows one complete thing.</p>
+  <div class="wrap"><table class="x stackt"><thead><tr><th>What the research says</th><th>What the design does</th></tr></thead><tbody>
+    <tr><td>Give graphical cues and spoken help, in the local language. <a href="https://www.microsoft.com/en-us/research/wp-content/uploads/2016/02/ToCHI2711_Medhi.pdf">Medhi and others, 2011</a></td><td>Faces on books, pictures of goods, an icon on every main button, a speaker button that reads the due, Bangla from the first screen.</td></tr>
+    <tr><td>Avoid typing anything except numbers. <a href="https://www.microsoft.com/en-us/research/wp-content/uploads/2016/02/ToCHI2711_Medhi.pdf">Same study</a></td><td>The only words typed are a customer’s name and the name of a new product, each once. Both can be spoken. The app has its own large number pad, so the phone keyboard rarely opens.</td></tr>
+    <tr><td>Straight lists work better than nested menus, even without text. <a href="https://www.microsoft.com/en-us/research/?p=287">Navigation study, 60 people, 2013</a></td><td>Shelf, then book, then action. Nothing used daily is more than three levels deep.</td></tr>
+    <tr><td>Shops lose money because entries are forgotten or wrong, and customers do not know what they owe. <a href="https://www.tbsnews.net/feature/panorama/tallykhata-digitising-culture-buying-and-selling-credit-154465">TBS News, 2020</a></td><td>An entry takes a few presses, the sum is automatic, and the customer can be sent the balance.</td></tr>
+    <tr><td>One shopkeeper followed near Dhaka had almost ৳1,00,000 in baki on a 5% margin. Some of it was lost when customers moved away. <a href="https://gojo.co/wp-content/uploads/2026/04/IM_DiaristStory_Shopkeeper_202604.pdf">Hrishipara diaries, 2026</a></td><td>The total everyone owes is on the first screen, and Today lists who has not paid for longest.</td></tr>
+    <tr><td>TallyKhata already offers customer lists, offline use, reminders and backup, free. <a href="https://www.tallykhata.com/en/home-eng/">TallyKhata</a></td><td>Those are the minimum here. The difference has to be ease: a book people already understand, and far fewer choices.</td></tr>
+  </tbody></table></div>
+  <p class="small">The usability studies are from 2007 to 2013, before cheap smartphones were common, and I found none done in Bangladesh. Treat them as strong hints and confirm with the shop tests below.</p>
+</section>
+
+<section class="band doc" id="reference">
+  <h2 class="t">What I kept from your example, and what I changed</h2>
+  <p>I kept the leather books, wooden shelf, ruled paper, red and green money, large due box, statement and Bangla switch. These parts changed, each for this user:</p>
+  <div class="wrap"><table class="x stackt"><thead><tr><th>In the example</th><th>In this design</th><th>Why</th></tr></thead><tbody>
+    <tr><td>All books are the same brown with a grey person icon</td><td>Each customer has a chosen face and a cover colour, on a paper label</td><td>A shopkeeper who reads slowly finds “the green book with the bearded man”.</td></tr>
+    <tr><td>Karim’s ৳1,250 due is green, Rahim’s ৳660 is red</td><td>Red always means owes. Green always means paid or advance. The word is always written too</td><td>Mixed colours would teach the wrong meaning. The word helps colour-blind users.</td></tr>
+    <tr><td>Rahim’s entries are 450, −200 and 560, but the due says ৳460</td><td>Sums are always worked out from the entries. Here Rahim owes 450 − 200 + 460 = ৳710</td><td>If a total is wrong once, the shopkeeper returns to paper.</td></tr>
+    <tr><td>Add Purchase is a table with typed quantity and rate</td><td>Press pictures, or type name, quantity and price. A typed product becomes a picture button for next time</td><td>Each product is typed once at most.</td></tr>
+    <tr><td>“Amount Received” field</td><td>Three large choices: not now, some, all</td><td>It asks the question the shopkeeper asks aloud.</td></tr>
+    <tr><td>Four tabs, with Backup as one of them</td><td>Three tabs. Backup runs by itself and shows a green “safe” sign</td><td>Nobody should have to remember to back up.</td></tr>
+    <tr><td>Red bin next to each row, and a save tick at the top corner</td><td>Edit on every page, crossed-out entries, and Undo after every save</td><td>Small bins are pressed by accident. On paper, mistakes are crossed out and stay visible.</td></tr>
+    <tr><td>Amounts in handwriting style</td><td>Handwriting only for names and goods. Money is in thick plain numbers</td><td>Handwritten digits are easy to misread.</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="band m doc" id="screens">
+  <h2 class="t">Screen by screen</h2>
+  <p>These are drawn by the same code as the phone above, at 360 × 740, a common small Android size. Switching the language or the khata look above changes them too.</p>
+  <div class="shots" id="shots"></div>
+</section>
+
+<section class="band doc" id="rules">
+  <h2 class="t">Money rules</h2>
+  <p>There is one number that matters, the customer’s due. Nobody types it. It always comes from the entries.</p>
+  <p><b>Due = earlier due + (price of goods − discount − paid at that time) − money given later.</b> Crossed-out entries count as zero.</p>
+  <div class="wrap"><table class="x"><thead><tr><th>Rahim’s khata</th><th class="n">Price</th><th class="n">Paid</th><th class="n">Due after</th></tr></thead><tbody>
+    <tr><td>18 Dec, took goods, paid nothing</td><td class="n">৳450</td><td class="n">৳0</td><td class="n">৳450</td></tr>
+    <tr><td>20 Dec, gave money</td><td class="n"></td><td class="n">৳200</td><td class="n">৳250</td></tr>
+    <tr><td>29 Dec, took goods, paid some</td><td class="n">৳660</td><td class="n">৳200</td><td class="n"><b>৳710</b></td></tr>
+  </tbody></table></div>
+  <div class="two-c sub">
+    <div><h3>Paid sale to a known customer</h3><p>Written in the khata with a “Paid” stamp. The due does not change, but the sale counts in Today.</p></div>
+    <div><h3>Paid sale to a passer-by</h3><p>Not needed for baki, so not in the first release. If shops ask for it, add one “Cash sale” book at the front of the shelf that works the same way.</p></div>
+    <div><h3>Gives more than the due</h3><p>Allowed. The extra is shown in green as জমা (advance) and is used up by the next goods.</p></div>
+    <div><h3>Editing an entry</h3><p>Undo is offered for 9 seconds after saving. Later, Edit on the page changes the goods, prices, money or date, and the due corrects itself. The page is marked “Corrected”, and the earlier version is kept in case a customer disagrees.</p></div>
+    <div><h3>Crossing out</h3><p>A whole entry can be crossed out. It stays readable, counts as zero, and can be brought back.</p></div>
+    <div><h3>Changing a product’s price</h3><p>A new price in My goods is for future entries only. Old pages keep the price of that day.</p></div>
+    <div><h3>Earlier due from the paper khata</h3><p>The first page of a new book can be “earlier due”, one amount with no goods, so a shop can move over in one evening.</p></div>
+    <div><h3>Discount and rounding</h3><p>To give a discount, press the price of an item and lower it. Totals round to the nearest whole taka, since small coins are rarely used. Amounts are stored in poisha.</p></div>
+    <div><h3>Loose goods</h3><p>Kilo and litre goods have a +½ button. Quantities are kept to three decimals so 250 grams is exact, and pressing the quantity opens the number pad for anything else.</p></div>
+    <div><h3>Very large or doubled entries</h3><p>If an amount is over ten times that customer’s usual, or the same entry is written twice within a minute, the app asks once: “৳50,000?” in large digits with Yes and No.</p></div>
+  </div>
+</section>
+
+<section class="band g doc" id="look">
+  <h2 class="t">The look: leather, wood and ruled paper</h2>
+  <p>The realistic material belongs to the shelf and the book. Screens for entering money are plain, bright and large, because that is where mistakes cost money.</p>
+  <div class="sws">
+    <div style="background:#6b2f1c">Leather<b>#6B2F1C</b></div><div style="background:#53271a">Main button, header<b>#53271A</b></div><div style="background:#fcf7ea;color:#14231d">Paper<b>#FCF7EA</b></div><div style="background:#1c2b5a">Ink<b>#1C2B5A</b></div><div style="background:#b3261e">Owes, took goods<b>#B3261E</b></div><div style="background:#17683a">Paid, gave money<b>#17683A</b></div><div style="background:#efc05c;color:#14231d">Invites a press<b>#EFC05C</b></div>
+  </div>
+  <div class="two-c">
+    <div><h3>Type</h3><ul><li>Anek Bangla for everything, 16 px at the smallest for reading, 18 to 20 px as standard. Icon captions may be 14 px.</li><li>Money is 27 to 52 px, extra bold.</li><li>Galada for Bangla names and goods, Kalam for English ones. Both are free Google fonts.</li><li>Must survive the phone’s font size set to 130%.</li></ul></div>
+    <div><h3>Touch</h3><ul><li>Main buttons are 58 to 72 px tall. Nothing is under 46 px.</li><li>At most two main actions on a screen, always at the bottom, near the thumb.</li><li>No hidden gestures. Swiping a page always has a button that does the same.</li></ul></div>
+    <div><h3>Voice, sound and touch feedback</h3><ul><li>The speaker button reads the due in simple Bangla. It can be turned off when customers are near.</li><li>A soft paper sound and a short vibration confirm a saved entry.</li><li>Recorded clips are safer than relying on the phone’s Bangla voice, which many phones lack.</li></ul></div>
+    <div><h3>Khata look</h3><p>Two themes: Leather, from your example, and Halkhata, the red cloth-bound book shops open at Pohela Boishakh. Try it in Settings on the phone above. Customer colours apply to Leather only.</p></div>
+  </div>
+  <div class="sub"><h3>Words to use everywhere</h3>
+  <div class="wrap"><table class="x"><thead><tr><th>Say</th><th>English mode</th><th>Never say</th></tr></thead><tbody>
+    <tr><td>মাল নিল</td><td>Took goods</td><td>Purchase, debit, invoice</td></tr><tr><td>টাকা দিল</td><td>Gave money</td><td>Payment received, credit</td></tr><tr><td>মোট বাকি</td><td>Total due</td><td>Outstanding balance</td></tr><tr><td>জমা</td><td>Advance</td><td>Negative balance</td></tr><tr><td>তাগাদা</td><td>Remind</td><td>Notification</td></tr><tr><td>খাতা নিরাপদ আছে</td><td>Your khata is safe</td><td>Sync complete</td></tr>
+  </tbody></table></div>
+  <p class="small">In Bangla, “নগদ” means both cash and the Nagad service. Cash is therefore labelled হাতে (by hand), with a banknote icon.</p></div>
+</section>
+
+<section class="band doc" id="motion">
+  <h2 class="t">How the 3D notebook behaves</h2>
+  <p>Motion happens at three moments only. Each one shows where the person is, and none makes them wait to press a button for more than two thirds of a second.</p>
+  <div class="wrap"><table class="x stackt"><thead><tr><th>Moment</th><th>What moves</th><th>Time</th></tr></thead><tbody>
+    <tr><td>Open a book</td><td>The book leaves the shelf, grows to fill the screen, and the cover swings open on its left edge</td><td>260 + 400 ms</td></tr>
+    <tr><td>Turn a page</td><td>The sheet bends as it lifts. It follows the finger, and falls back if let go before 22% of the width</td><td>560 ms by button, 320 ms after a swipe</td></tr>
+    <tr><td>Save an entry</td><td>The book turns to the new page by itself, then “Written in the khata” appears with Undo</td><td>560 ms</td></tr>
+  </tbody></table></div>
+  <div class="two-c sub">
+    <div><h3>How the bend is made</h3><p>The page is cut into 8 upright strips. Each is hinged on the one before, and the total angle goes from 0° to −180°. Outer strips lead by up to 80° in the middle of the turn, and a shadow falls on the page below. In Flutter, take one picture of the page and draw it on the strips with a perspective <code>Matrix4</code>, or use a fragment shader.</p></div>
+    <div><h3>When to switch it off</h3><p>Use a simple page change if the phone has “remove animations” on, is in battery saver, has 2 GB of memory or less, or misses its frame time on the first three turns. The app must be just as usable without 3D.</p></div>
+  </div>
+</section>
+
+<section class="band m doc" id="build">
+  <h2 class="t">Building it with Flutter and Firebase, free</h2>
+  <p>Firebase’s free plan (Spark) is enough to launch with. Two things it does not include shaped the design: login codes by SMS, and file storage.</p>
+  <div class="wrap"><table class="x stackt"><thead><tr><th>Need</th><th>Use</th><th>On the free plan</th></tr></thead><tbody>
+    <tr><td>Khata data</td><td>SQLite on the phone, copied to Cloud Firestore</td><td>1 GiB stored, 20,000 writes, 50,000 reads and 20,000 deletes a day. <a href="https://firebase.google.com/pricing">Pricing</a></td></tr>
+    <tr><td>Sign-in</td><td>Anonymous at first, then linked to Google</td><td>Free up to 50,000 users a month. SMS codes need the paid plan. <a href="https://firebase.google.com/docs/auth/limits">Limits</a></td></tr>
+    <tr><td>Pictures</td><td>Faces and goods drawn inside the app</td><td>Not needed. Cloud Storage requires the paid plan. <a href="https://firebase.google.com/docs/storage/faqs-storage-changes-announced-sept-2024">Storage change</a></td></tr>
+    <tr><td>Server code</td><td>None. All sums happen on the phone</td><td>Cloud Functions are not available</td></tr>
+  </tbody></table></div>
+  <div class="two-c sub">
+    <div><h3>How many shops fit</h3><p>My estimate, at 50 entries a day per shop: each entry costs 1 write, so 20,000 writes serve about 400 shops a day at most. Storage fills sooner. At roughly 1 KB an entry, 1 GiB holds about a year for 55 shops. Watch storage first.</p></div>
+    <div><h3>Keep reads low</h3><p>Every screen reads from the phone. Firestore is read only when a khata is brought to a new phone, so daily use costs no reads.</p></div>
+    <div><h3>Works without internet</h3><p>Each entry is saved on the phone first, and the app never waits for the internet. The phone remembers what has not been copied and sends it in batches when it can. If an entry changes while it is being sent, it is sent again.</p></div>
+    <div><h3>Sign-in without a sign-up screen</h3><p>The app signs in anonymously the first time it has internet. The shopkeeper ties the khata to Google from Settings. Linking <a href="https://firebase.google.com/docs/auth/flutter/account-linking">keeps the same user and data</a>. On a new phone, that Google account already exists, so sign in to it and load the khata.</p></div>
+    <div><h3>The danger to plan for</h3><p>An anonymous khata cannot be recovered if the phone is lost or the app is removed. Until it is tied to Google, show the safe sign in amber, not green.</p></div>
+    <div><h3>One phone per shop at first</h3><p>If two phones edit the same entry offline, the last to connect wins. Keep the first release to one active phone per shop.</p></div>
+  </div>
+  <div class="sub"><h3>Firestore layout</h3>
+  <div class="wrap"><table class="x stackt"><thead><tr><th>Document</th><th>Fields</th></tr></thead><tbody>
+    <tr><td>shops/{uid}</td><td>name, address, bangla, halkhata, voice, ready</td></tr>
+    <tr><td>shops/{uid}/customers/{id}</td><td>name, tel, face, cover, createdAt, hidden, gone</td></tr>
+    <tr><td>shops/{uid}/goods/{id}</td><td>bn, en, pic (a key such as “rice”, or “abc” for the letter), unit, price, order, hidden</td></tr>
+    <tr><td>shops/{uid}/entries/{id}</td><td>customer, kind (goods, money, opening), lines [good, bn, en, pic, unit, qty, price], amount, paid, method, date, writtenAt, editedAt, was [earlier versions], crossed, gone</td></tr>
+  </tbody></table></div>
+  <p>Lines live inside the entry, so one visit is one write, and old pages keep that day’s names and prices. The due is never stored: the phone adds it up from the entries, so it cannot drift. Money is whole poisha and quantity is thousandths. Indexing is off for <code>lines</code> and <code>was</code> to save space. Keep the PIN only on the phone, hashed in secure storage.</p></div>
+  <div class="two-c sub">
+    <div><h3>Sending what is waiting</h3><pre>for (var docs = store.unsent();
+    docs.isNotEmpty;
+    docs = store.unsent()) {
+  await remote.send(docs).timeout(patience);
+  store.sent(docs);
+}</pre><p><code>sent</code> marks only the version that was sent. A newer change stays waiting.</p></div>
+    <div><h3>Security rules</h3><pre>match /shops/{uid} {
+  function mine() {
+    return request.auth != null
+      &amp;&amp; request.auth.uid == uid;
+  }
+  allow read, create, update: if mine();
+  // customers, goods and entries: the same,
+  // plus checks on their fields
+}</pre><p>Each shop can reach only its own khata, and nothing can be deleted. The full rules are in <code>firestore.rules</code>.</p></div>
+    <div><h3>Phone features</h3><p>Android 8 and later. Share the statement as a picture made on the phone, without uploading it. Open SMS or WhatsApp with the text ready, and let the shopkeeper press send. The mic uses the phone’s own Bangla speech recognition, which often needs internet.</p></div>
+    <div><h3>Order of work</h3><ol class="steps"><li>Entry sums, editing and crossing out, with unit tests.</li><li>Phone storage, then the copy to Firestore.</li><li>Shelf, book, entry and goods screens.</li><li>Page turn and book opening.</li><li>Google linking, restore, PIN, then shop tests.</li></ol></div>
+  </div>
+</section>
+
+<section class="band doc" id="release">
+  <h2 class="t">What to build first</h2>
+  <div class="two-c">
+    <div><h3>First release</h3><ul><li>Shelf, search, new khata with face and colour</li><li>Took goods, by picture or typed name, quantity and price</li><li>Not now, some, all</li><li>Gave money, four methods</li><li>Editing entries, customers and goods, crossing out, Undo</li><li>Adding products, with built-in pictures</li><li>Page turning</li><li>Earlier due from the paper khata</li><li>Reminder and statement by WhatsApp or SMS</li><li>Today, spoken due, Bangla and English</li><li>Offline use, copy to Firestore, Google linking, PIN</li></ul></div>
+    <div><h3>Second release</h3><ul><li>Speak a whole entry: “রহিম, দুই কেজি চাল, একশ চল্লিশ টাকা বাকি”</li><li>Bluetooth receipt printing</li><li>A limit per customer, with a warning before it is passed</li><li>Promised payment dates</li><li>Real photos of goods and customers, if you move to the paid plan</li></ul></div>
+    <div><h3>Only if shops ask</h3><ul><li>Supplier khata</li><li>Helper’s login</li><li>Stock and profit</li><li>Collecting bKash or Nagad payments in the app</li></ul></div>
+    <div><h3>About the Pro Plan</h3><p>I left it out of the settings screen. Writing entries, seeing dues and the safe copy should stay free, since the main rival is free. Charge later for printing, more than one phone, or a helper’s login.</p></div>
+  </div>
+</section>
+
+<section class="band g doc" id="test">
+  <h2 class="t">Test in five shops before writing the full app</h2>
+  <p>Put this prototype on a cheap Android phone and sit with five shopkeepers, at least two of whom read with difficulty. Say the task, then stay silent. These targets are my proposals, not measured results.</p>
+  <div class="wrap"><table class="x stackt"><thead><tr><th>Say this</th><th>Pass if</th></tr></thead><tbody>
+    <tr><td>“How much does Rahim owe you?”</td><td>4 of 5 answer correctly within 10 seconds</td></tr>
+    <tr><td>“Rahim took 2 kilos of rice and an oil. He gave 200 taka.”</td><td>4 of 5 finish alone, first time, within 60 seconds. The second time takes under 25</td></tr>
+    <tr><td>“Karim gave you 500 taka.”</td><td>5 of 5 press the green button, not the red one</td></tr>
+    <tr><td>“What did Rahim take before this?”</td><td>4 of 5 turn back a page without being told</td></tr>
+    <tr><td>“You wrote that by mistake.”</td><td>4 of 5 find Undo or Edit, and correct the amount</td></tr>
+  </tbody></table></div>
+  <div class="two-c sub">
+    <div><h3>What could go wrong</h3><ul><li>The page turn feels slow in a busy hour. Then offer a setting that turns it off, and always skip it for repeat entries.</li><li>A shop adds so many goods that they are hard to find. More pages of pictures already work. Next, put the goods sold most often on the first page.</li><li>Shopkeepers keep paper as well. Expect this for the first weeks. The printed statement helps trust.</li></ul></div>
+    <div><h3>After launch, watch</h3><ul><li>Shops still writing entries in week four</li><li>Time from opening a book to saving</li><li>Share of entries undone or crossed out</li><li>Share of baki that is paid back within 30 days</li></ul></div>
+  </div>
+</section>
+
+<script>
+{
+const T = [
+['cover','Cover','The closed book. Choose the language, then open. No sign-up, no slides to swipe through.'],
+['setup','Shop name','One question, which can be spoken or skipped. The name appears on statements and reminders.'],
+['empty','Empty shelf','The first day. It says what to do next and points to the one gold button.'],
+['home','Shelf (home)','Total owed at the top. Most recent customers first, four books in view. Search finds a name in Bangla or English, or part of a number.'],
+['khata','Khata, goods page','Opens at the newest page. One visit is one page. The due, its speaker and the two buttons never move when pages turn. With more than five goods, the page says how many more there are.'],
+['paypage','Khata, money page','A payment gets its own page with one very large number, so turning back through the book tells the story by itself.'],
+['fix','Correct an entry','Opens from Edit on any page. Change the goods, price or money, move the date by a day, or cross out the entry. All three can be reversed.'],
+['sale','Took goods, pictures','Press once for one, twice for two. Plus, minus and +½ correct the quantity. Press the quantity or price to change it. The gold tile adds a product, and more goods are on the next page.'],
+['good','New product, edit product','Name, unit, price and a picture from 21 built-in ones. The picture is chosen by itself when the name is known. Otherwise the first letter is used. Nothing is uploaded.'],
+['goods','My goods','Every product with its price. Press one to change its name, unit, price or picture, or to stop selling it. Opened from Settings.'],
+['typed','Took goods, typed','Name, quantity, unit and price. Matching goods appear as you type. The name can be left empty, so the price alone still works. “Add another” writes the next one. A new name also becomes a picture button.'],
+['how','Did they pay?','This handles paid, part-paid and unpaid sales. “Write it” wakes up only after a choice. A typed amount can never be more than the price.'],
+['pay','Gave money','“Full due” fills in the whole amount. The due after this payment is shown before saving. Extra money becomes an advance.'],
+['list','All entries','For finding an old entry quickly. Red with + adds to the due, green with − lowers it. Press one to open its page.'],
+['stmt','Statement','Plain white paper to share as a picture or print. The four numbers always add up.'],
+['remind','Remind','A polite message, ready to send. The shopkeeper sees every word before it goes. If nothing is due, it says so.'],
+['newc','New khata','A face and colour matter more than spelling. Only the name is required. Two customers with one name are told apart by face and colour.'],
+['editc','Edit a khata','Press the customer’s name at the top of their book. Change name, mobile, face or colour, or take the book off the shelf. If money is still due, the app asks first. Searching the name finds it again.'],
+['today','Today','Three numbers: money in, gone on due, total sold. Then who has not paid for longest. Press one to remind them.'],
+['settings','Settings','No sub-menus for language, voice or look. My goods is here too. The green sign shows the khata is safe, and turns amber if there has been no copy for 3 days.'],
+['backup','Safe copy','Copies happen by themselves. Tying the khata to a Google account once is what lets it come back on a new phone.'],
+['pin','PIN lock','Optional and off at first. Opens at the fourth digit. After five wrong tries it waits a minute. A forgotten PIN is reset by signing in to the shop’s Google account.']];
+document.getElementById('shots').innerHTML = T.map(([k,t,d]) => `<div><div class="phone" inert aria-hidden="true"><div class="scrw" data-shot="${k}"></div></div><h3>${t}</h3><p>${d}</p></div>`).join('');
+}
+</script>
+<script src="app.js"></script>
+</body>
+</html>

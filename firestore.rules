@@ -21,6 +21,15 @@ service cloud.firestore {
         allow create, update: if mine() && request.resource.data.price is int
           && request.resource.data.price >= 0;
       }
+      match /wants/{id} {
+        allow read: if mine();
+        allow create, update: if mine() && request.resource.data.name is string
+          && request.resource.data.name.size() < 200
+          && request.resource.data.qty is int && request.resource.data.qty >= 0
+          // Items written before the total price was asked for have no cost.
+          && (!('cost' in request.resource.data)
+            || (request.resource.data.cost is int && request.resource.data.cost >= 0));
+      }
       match /entries/{id} {
         allow read: if mine();
         allow create, update: if mine()

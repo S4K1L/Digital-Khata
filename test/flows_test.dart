@@ -1,8 +1,8 @@
-import 'package:digital_khata/app_state.dart';
-import 'package:digital_khata/model.dart';
-import 'package:digital_khata/store.dart';
-import 'package:digital_khata/ui/khata.dart';
-import 'package:digital_khata/ui/write.dart';
+import 'package:digital_khata/data/models/models.dart';
+import 'package:digital_khata/data/services/local_store.dart';
+import 'package:digital_khata/features/entry/view/sale_screen.dart';
+import 'package:digital_khata/features/khata/view/khata_screen.dart';
+import 'package:digital_khata/features/khata/view/widgets/khata_page.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -12,7 +12,7 @@ void main() {
   setUpAll(loadFonts);
 
   testWidgets('first opening: language, shop name, first khata with an earlier due', (tester) async {
-    final s = AppState(Store.memory(), now: () => clock);
+    final s = TestShop(Store.memory(), now: () => clock);
     await tester.open(s);
     await tester.look('01-cover');
     await tester.go('English');

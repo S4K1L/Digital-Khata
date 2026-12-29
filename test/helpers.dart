@@ -1,17 +1,20 @@
 import 'dart:io';
 import 'dart:ui' as ui;
 
-import 'package:digital_khata/app_state.dart';
-import 'package:digital_khata/main.dart';
-import 'package:digital_khata/model.dart';
-import 'package:digital_khata/store.dart';
-import 'package:digital_khata/ui/parts.dart';
+import 'package:digital_khata/app/app.dart';
+import 'package:digital_khata/core/widgets/widgets.dart';
+import 'package:digital_khata/data/services/local_store.dart';
+import 'package:digital_khata/data/services/voice_service.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
-class QuietVoice extends Voice {
+import 'test_shop.dart';
+
+export 'test_shop.dart';
+
+class QuietVoice extends VoiceService {
   final spoken = <String>[];
   String? hears = 'রহিম';
   @override
@@ -35,9 +38,9 @@ Future<void> loadFonts() async {
 final clock = DateTime(2026, 12, 29, 10);
 
 /// A shop with a few customers. Rahim owes 710.
-AppState sampleShop({bool bangla = true}) {
+TestShop sampleShop({bool bangla = true}) {
   var now = clock.subtract(const Duration(days: 12));
-  final s = AppState(Store.memory(), now: () => now)
+  final s = TestShop(Store.memory(), now: () => now = now.add(const Duration(milliseconds: 1)))
     ..begin(bangla ? 'মান্নান স্টোর' : 'Mannan Store')
     ..setShop(Shop(name: bangla ? 'মান্নান স্টোর' : 'Mannan Store', address: 'Savar', bangla: bangla, ready: true));
   for (final (i, p) in [7000, 18000, 13000, 12000, 1200, 6000, 4500, 1000, 4000].indexed) {
@@ -63,22 +66,21 @@ AppState sampleShop({bool bangla = true}) {
     ], 20000),
   );
   now = clock;
-  s.note.value = null;
-  s.fresh = null;
+  s.app.entries.fresh = null;
   return s;
 }
 
-String idOf(AppState s, String name) => s.customers.firstWhere((c) => c.name == name).id;
+String idOf(TestShop s, String name) => s.customers.firstWhere((c) => c.name == name).id;
 
 extension Phone on WidgetTester {
-  Future<QuietVoice> open(AppState s, {Size size = const Size(360, 740), double text = 1, bool locked = false}) async {
+  Future<QuietVoice> open(TestShop s, {Size size = const Size(360, 740), double text = 1, bool locked = false}) async {
     view.physicalSize = size * 2;
     view.devicePixelRatio = 2;
     platformDispatcher.textScaleFactorTestValue = text;
     addTearDown(view.reset);
     addTearDown(platformDispatcher.clearTextScaleFactorTestValue);
     final voice = QuietVoice();
-    await pumpWidget(KhataApp(state: s, voice: voice, locked: locked));
+    await pumpWidget(KhataApp(app: s.app, voice: voice, locked: locked));
     await settle();
     return voice;
   }

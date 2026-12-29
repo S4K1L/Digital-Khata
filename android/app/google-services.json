@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "275331860255",
+    "project_id": "s4k1l-khata",
+    "storage_bucket": "s4k1l-khata.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:275331860255:android:c9c275486c2454c53b922a",
+        "android_client_info": {
+          "package_name": "com.digitalkhata.app"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "275331860255-letc97u536ca2b1ebpqahnnl6k79blm7.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.digitalkhata.app",
+            "certificate_hash": "f98574d17eefde8457dd3d957acd46038decae4e"
+          }
+        },
+        {
+          "client_id": "275331860255-g918hv6a05tcr5fbpm664j57o5mkuudq.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAcfVkeNU-3HgUGTF4XlYSxQBl4Jof1BXo"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "275331860255-g918hv6a05tcr5fbpm664j57o5mkuudq.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

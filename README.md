@@ -53,16 +53,20 @@ Without Firebase the app works fully on one phone, and Settings says the khata i
 
 ## Where things are
 
-| File | What it does |
-| --- | --- |
-| `lib/model.dart` | Money rules. Money is whole poisha, quantity is thousandths. |
-| `lib/store.dart` | The khata on the phone, and the list of what is not copied yet. |
-| `lib/cloud.dart` | Copying to Firestore, tying to Google, bringing a khata back. |
-| `lib/app_state.dart` | Every change the screens can make, with undo. |
-| `lib/words.dart` | Bangla and English digits, money, dates and starter goods. |
-| `lib/art.dart` | All icons, faces and pictures of goods. |
-| `lib/ui/page_turn.dart` | The bending page, the paper and the opening book. |
-| `lib/ui/` | The screens. |
+The app follows MVVM. State is managed with BLoC (`flutter_bloc`).
+
+| Folder | Layer | What is in it |
+| --- | --- | --- |
+| `lib/data/models/` | Model | The khata's rules. Money is whole poisha, quantity is thousandths. |
+| `lib/data/services/` | Model | The phone and the outside world: SQLite, Firestore, the PIN vault, voice, messages. |
+| `lib/data/repositories/` | Model | What view models read and write. Every write goes through `journal.dart`, which also keeps Undo. |
+| `lib/features/<name>/view_model/` | ViewModel | A Bloc for each screen that shows saved things, a Cubit for the forms that need an answer at once. |
+| `lib/features/<name>/view/` | View | The screens of one feature. They read state and send events. |
+| `lib/core/` | Shared | Theme, widgets, the page turning, wording and pictures. `core/view_model/` holds the shop settings bloc. |
+| `lib/app/` | Wiring | `dependencies.dart` builds the repositories, `app.dart` puts them above the screens. |
+
+A screen sends an event to its bloc, the bloc calls a repository, the repository writes through the journal,
+and every bloc that listens reads again.
 
 ## Tests
 

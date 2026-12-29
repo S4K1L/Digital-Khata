@@ -1,5 +1,5 @@
-import 'package:digital_khata/model.dart';
-import 'package:digital_khata/words.dart';
+import 'package:digital_khata/data/models/models.dart';
+import 'package:digital_khata/core/utils/words.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 Entry goods(List<Line> lines, {int paid = 0, String id = 'e', int at = 0, String date = '2026-12-29'}) =>
