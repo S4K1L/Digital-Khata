@@ -1,0 +1,7 @@
+{
+  "indexes": [],
+  "fieldOverrides": [
+    { "collectionGroup": "entries", "fieldPath": "lines", "indexes": [] },
+    { "collectionGroup": "entries", "fieldPath": "was", "indexes": [] }
+  ]
+}
